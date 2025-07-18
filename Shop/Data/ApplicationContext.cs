@@ -1,0 +1,15 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Shop.Data.Models;
+
+namespace Shop.Data
+{
+    public class ApplicationContext : DbContext
+    {
+        public DbSet<User> Users { get; set; }
+
+        public ApplicationContext(DbContextOptions options) : base(options) 
+        {
+
+        }
+    }
+}

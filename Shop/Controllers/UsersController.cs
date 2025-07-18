@@ -1,114 +1,97 @@
-﻿using Shop.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using Shop.Data.Models;
+using Shop.Data.Dtos.UserDtos;
+using Shop.Services;
 
 namespace Shop.Controllers
 {
-    public class UsersController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UsersController : ControllerBase
     {
-        private List<User> _users;
-        private int _lastId = 1;
+        private readonly IUserService userService;
 
-        public UsersController()
+        public UsersController(IUserService service)
         {
-            _users = new();
-            GetUsersFromSource();
+            userService = service;
         }
 
-        private void GetUsersFromSource()
+        [HttpGet]
+        public async Task<IActionResult> GetAllAsync() 
         {
-            _users.Add(new User() { Id = GetNextId().ToString(), Login = "log1", Password = "1111" });
-            _users.Add(new User() { Id = GetNextId().ToString(), Login = "log2", Password = "2222" });
-            _users.Add(new User() { Id = GetNextId().ToString(), Login = "log3", Password = "3333" });
+            var users = await userService.GetAllAsync();
+            return Ok(users);
         }
 
-        private int GetNextId() => _lastId++;
-
-        public async Task GetAllAsync(HttpResponse response) 
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
-            await response.WriteAsJsonAsync(_users);
-        }
-
-        public async Task GetByIdAsync(HttpResponse response, int id)
-        {
-            User? found = _users.FirstOrDefault(x => x.Id == id.ToString());
+            UserResponseDto? found = await userService.GetByIdAsync(id);
 
             if (found == null)
             {
-                response.StatusCode = 404;
-                await response.WriteAsJsonAsync(new { message = $"Пользователь не найден с ID = {id}" });
+                return NotFound(new { message = $"Пользователь не найден с ID = {id}" });
             }
 
-            await response.WriteAsJsonAsync(found);
+            return Ok(found);
         }
 
-        public async Task CreateAsync(HttpResponse response, HttpRequest request)
+        [HttpPost]
+        public async Task CreateAsync()
         {
             try
             {
-                var new_user = await request.ReadFromJsonAsync<User>();
+                var new_user = await Request.ReadFromJsonAsync<UserRequestDto>();
 
                 if (new_user == null)
                 {
                     throw new Exception("Not valid data");
                 }
-
-                new_user.Id = GetNextId().ToString();
-                _users.Add(new_user);
-                await response.WriteAsJsonAsync(new_user);
+                await userService.CreateAsync(new_user);
+                Response.StatusCode = 201;
+                await Response.WriteAsJsonAsync(new_user);
             }
             catch (Exception ex)
             {
-                response.StatusCode = 400;
-                await response.WriteAsJsonAsync(new { message = ex.Message });
+                Response.StatusCode = 400;
+                await Response.WriteAsJsonAsync(new { message = ex.Message });
             }
         }
 
-        public async Task UpdateAsync(HttpResponse response, HttpRequest request)
+        [HttpPut("{id}")]
+        public async Task UpdateAsync(int id)
         {
-            try
+            var requestUser = await Request.ReadFromJsonAsync<UserRequestDto>();
+
+            if (requestUser == null)
             {
-                var request_user = await request.ReadFromJsonAsync<User>();
-
-                if (request_user == null)
-                {
-                    throw new Exception("Not valid data");
-                }
-
-                User? found_user = _users.FirstOrDefault(x => x.Id == request_user.Id);
-
-                if (found_user == null)
-                {
-                    throw new Exception("User not found");
-                }
-
-                found_user.Login = request_user.Login;
-                found_user.Password = request_user.Password;
-
-                await response.WriteAsJsonAsync(request_user);
+                Response.StatusCode = 400;
+                await Response.WriteAsJsonAsync(new { message = "Not valid data" });
             }
-            catch (Exception ex)
+
+            UserResponseDto? updatedUser = await userService.UpdateAsync(id, requestUser);
+
+            if (updatedUser == null)
             {
-                response.StatusCode = 400;
-                await response.WriteAsJsonAsync(new { message = ex.Message });
+                Response.StatusCode = 400;
+                await Response.WriteAsJsonAsync(new { message = "User does not exist" });
             }
+
+            await Response.WriteAsJsonAsync(requestUser);
         }
 
-        public async Task DeleteByIdAsync(HttpResponse response, int id)
+        [HttpDelete("{id}")]
+        public async Task DeleteByIdAsync(int id)
         {
-            try
-            {
-                User? found = _users.FirstOrDefault(x => x.Id == id.ToString());
+            UserResponseDto? found = await userService.DeleteAsync(id);
 
-                if (found == null)
-                    throw new Exception($"Пользователь не найден с ID = {id}");
-
-                _users.Remove(found);
-                await response.WriteAsJsonAsync(found);
-            }
-            catch (Exception ex)
+            if (found == null)
             {
-                response.StatusCode = 400;
-                await response.WriteAsJsonAsync(new { message = ex.Message });
+                Response.StatusCode = 400;
+                await Response.WriteAsJsonAsync(
+                    new { message = $"Пользователь не найден с ID = {id}" });
             }
+            await Response.WriteAsJsonAsync(found);
         }
 }
 }
