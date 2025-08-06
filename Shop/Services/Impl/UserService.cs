@@ -4,7 +4,7 @@ using Shop.Data.Models;
 using Shop.Data.Repositories;
 using Shop.Exceptions;
 
-namespace Shop.Services
+namespace Shop.Services.Impl
 {
     public class UserService : IUserService
     {

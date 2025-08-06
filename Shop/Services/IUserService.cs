@@ -1,5 +1,4 @@
-﻿using Shop.Data.Models;
-using Shop.Data.Dtos.UserDtos;
+﻿using Shop.Data.Dtos.UserDtos;
 
 namespace Shop.Services
 {

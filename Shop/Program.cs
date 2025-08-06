@@ -5,6 +5,7 @@ using Shop.Data;
 using Shop.Data.Mappers;
 using Shop.Data.Repositories;
 using Shop.Services;
+using Shop.Services.Impl;
 
 namespace Shop
 {
@@ -18,6 +19,9 @@ namespace Shop
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<UserMapper>();
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<ProductMapper>();
             builder.Services.AddControllers();
 
             builder.Services.AddDbContext<ApplicationContext>(options =>

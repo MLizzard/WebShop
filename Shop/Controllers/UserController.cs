@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Shop.Data.Models;
 using Shop.Data.Dtos.UserDtos;
 using Shop.Services;
 
@@ -7,11 +6,11 @@ namespace Shop.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class UsersController : ControllerBase
+    public class UserController : ControllerBase
     {
         private readonly IUserService userService;
 
-        public UsersController(IUserService service)
+        public UserController(IUserService service)
         {
             userService = service;
         }

@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-
-namespace Shop.Data.Dtos.UserDtos
+﻿namespace Shop.Data.Dtos.UserDtos
 {
     public class UserRequestDto
     {

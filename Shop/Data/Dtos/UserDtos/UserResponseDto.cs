@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Shop.Data.Dtos.UserDtos
+﻿namespace Shop.Data.Dtos.UserDtos
 {
     public class UserResponseDto
     {
