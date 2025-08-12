@@ -33,19 +33,19 @@ namespace Shop.Data.Repositories
 
         public async Task<IEnumerable<Product>> GetAllAsync()
         {
-            var products = await _context.Products.ToListAsync();
+            var products = await _context.Products.Include(x => x.Category).ToListAsync();
             return products;
         }
 
         public async Task<Product?> GetByIdAsync(int id)
         {
-            var product = await _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+            var product = await _context.Products.Include(x => x.Category).FirstOrDefaultAsync(x => x.Id == id);
             return product;
         }
 
         public async Task<Product?> GetByNameAsync(string name)
         {
-            var product = await _context.Products.FirstOrDefaultAsync(x => x.Name == name);
+            var product = await _context.Products.Include(x => x.Category).FirstOrDefaultAsync(x => x.Name == name);
             return product;
         }
 
@@ -62,6 +62,7 @@ namespace Shop.Data.Repositories
             existingProduct.Name = product.Name;
             existingProduct.StockQuantity = product.StockQuantity;
             existingProduct.ImageUrl = product.ImageUrl;
+            existingProduct.CategoryId = product.CategoryId;
 
             await _context.SaveChangesAsync();
             return existingProduct;

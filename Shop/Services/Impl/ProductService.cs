@@ -8,17 +8,22 @@ namespace Shop.Services.Impl
     public class ProductService : IProductService
     {
         private readonly IProductRepository _repository;
+        private readonly ICategoryRepository categoryRepository;
         private readonly ProductMapper productMapper;
 
-        public ProductService(IProductRepository repository, ProductMapper mapper)
+        public ProductService(IProductRepository repository,
+            ProductMapper mapper,
+            ICategoryRepository categoryRepository)
         {
             _repository = repository;
             productMapper = mapper;
+            this.categoryRepository = categoryRepository;
         }
 
         public async Task<ProductResponseDto> CreateAsync(ProductRequestDto requestProduct)
         {
             Product product = await _repository.AddAsynс(productMapper.MapToEntity(requestProduct));
+            product.Category = await categoryRepository.GetByIdAsync(requestProduct.CategoryId);
             return productMapper.MapToDto(product);
         }
 
@@ -61,6 +66,7 @@ namespace Shop.Services.Impl
             {
                 return null;
             }
+            updatedProduct.Category = await categoryRepository.GetByIdAsync(requestProduct.CategoryId);
             return productMapper.MapToDto(updatedProduct);
         }
     }

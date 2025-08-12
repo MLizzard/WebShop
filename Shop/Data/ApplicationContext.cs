@@ -7,7 +7,7 @@ namespace Shop.Data
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Product> Products { get; set; }
-
+        public DbSet<Category> categories { get; set; }
         public ApplicationContext(DbContextOptions options) : base(options) 
         {
 

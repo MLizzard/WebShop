@@ -65,7 +65,7 @@ namespace Shop.Controllers
                 await Response.WriteAsJsonAsync(new { message = "Product does not exist" });
             }
 
-            await Response.WriteAsJsonAsync(requestProduct);
+            await Response.WriteAsJsonAsync(updatedUser);
         }
 
         [HttpDelete("{id}")]

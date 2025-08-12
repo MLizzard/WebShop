@@ -5,6 +5,11 @@ namespace Shop.Data.Mappers
 {
     public class ProductMapper
     {
+        CategoryMapper categoryMapper;
+        public ProductMapper(CategoryMapper mapper)
+        {
+            categoryMapper = mapper;
+        }
         public Product MapToEntity(ProductRequestDto dto)
         {
             Product product = new Product();
@@ -13,6 +18,7 @@ namespace Shop.Data.Mappers
             product.Price = dto.Price;
             product.StockQuantity = dto.StockQuantity;
             product.ImageUrl = dto.ImageUrl;
+            product.CategoryId = dto.CategoryId;
             return product;
         }
 
@@ -25,6 +31,7 @@ namespace Shop.Data.Mappers
             dto.StockQuantity = product.StockQuantity;
             dto.ImageUrl = product.ImageUrl;
             dto.Id = product.Id;
+            dto.Category = categoryMapper.MapToDto(product.Category);
             return dto;
         }
     }

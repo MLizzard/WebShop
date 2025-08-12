@@ -1,4 +1,6 @@
-﻿namespace Shop.Data.Dtos.ProductDtos
+﻿using Shop.Data.Dtos.CategoryDtos;
+
+namespace Shop.Data.Dtos.ProductDtos
 {
     public class ProductResponseDto
     {
@@ -8,5 +10,6 @@
         public decimal Price { get; set; }
         public string ImageUrl { get; set; }
         public int StockQuantity { get; set; }
+        public CategoryResponseDto Category { get; set; }
     }
 }
