@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Shop.Data.Dtos.CategoryDtos;
 using Shop.Data.Dtos.ProductDtos;
 using Shop.Data.Repositories;
@@ -29,6 +30,7 @@ namespace Shop.Controllers
             return Ok(categoryResponse);
         }
 
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAllAsync()
         {

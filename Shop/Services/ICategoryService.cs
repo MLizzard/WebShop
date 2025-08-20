@@ -1,14 +1,14 @@
-﻿using Shop.Data.Dtos.UserDtos;
+﻿using Shop.Data.Dtos.CategoryDtos;
 
 namespace Shop.Services
 {
     public interface ICategoryService
     {
         Task<IEnumerable<CategoryResponseDto>> GetAllAsync();
-        Task<UserResponseDto?> GetByIdAsync(int id);
-        Task<UserResponseDto> CreateAsync(UserRequestDto user);
-        Task<UserResponseDto?> UpdateAsync(int id, UserRequestDto user);
-        Task<UserResponseDto?> DeleteAsync(int id);
+        Task<CategoryResponseDto?> GetByIdAsync(int id);
+        Task<CategoryResponseDto> CreateAsync(CategoryRequestDto user);
+        Task<CategoryResponseDto?> UpdateAsync(int id, CategoryRequestDto user);
+        Task<CategoryResponseDto?> DeleteAsync(int id);
         Task<bool> ExistsAsync(int id);
     }
 }

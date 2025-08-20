@@ -26,7 +26,7 @@ namespace Shop.Data.Repositories
 
         public async Task<User?> GetByIdAsync(int id)
         {
-            User? user = await _context.Users.FirstOrDefaultAsync(x => x.Id == id);
+            User? user = await _context.Users.FirstOrDefaultAsync(x => x.Id == id.ToString());
             return user;
         }
 
@@ -38,8 +38,8 @@ namespace Shop.Data.Repositories
                 return null;
             }
 
-            existingUser.Login = user.Login;
-            existingUser.Password = user.Password;
+            //existingUser.Login = user.Login;
+            //existingUser.Password = user.Password;
 
             await _context.SaveChangesAsync();
             return user;
@@ -47,7 +47,7 @@ namespace Shop.Data.Repositories
 
         public async Task<User?> DeleteAsync(int id)
         {
-            User? user = await _context.Users.FirstOrDefaultAsync(x => x.Id == id);
+            User? user = await _context.Users.FirstOrDefaultAsync(x => x.Id == id.ToString());
             if (user == null)
             {
                 return null;
@@ -59,7 +59,7 @@ namespace Shop.Data.Repositories
 
         public async Task<User?> GetByLoginAsync(String login)
         {
-            User? user = await _context.Users.FirstOrDefaultAsync(x => x.Login == login);
+            User? user = await _context.Users.FirstOrDefaultAsync(x => x.UserName == login);
             return user;
         }
     }
